@@ -1,0 +1,228 @@
+/* Main Register Page */
+.register-page {
+  min-height: 90vh;
+  background-color: #fff9f0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 30px 15px;
+  box-sizing: border-box;
+}
+
+/* Register Card */
+.register-card {
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  padding: 25px 30px;
+  border-radius: 15px;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.10);
+  border-top: 5px solid #ff4829;
+  box-sizing: border-box;
+}
+
+/* Logo */
+.login-logo {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.login-logo h1 {
+  color: #f47700;
+  font-size: 30px;
+  margin: 0 0 5px;
+}
+
+.login-logo h1 span {
+  color: #ff4829;
+}
+
+.login-logo p {
+  color: #49301f;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Heading */
+.register-card h2 {
+  text-align: center;
+  color: #49301f;
+  font-size: 21px;
+  margin: 12px 0 5px;
+}
+
+.register-description {
+  text-align: center;
+  color: #777;
+  margin-bottom: 18px;
+  font-size: 12px;
+}
+
+/* Input Groups */
+.register-input-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 12px;
+}
+
+.register-input-group .input-label {
+  color: #49301f;
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 6px;
+  font-family: 'Lucida Sans', 'Lucida Sans Regular',
+    'Lucida Grande', 'Lucida Sans Unicode',
+    Geneva, Verdana, sans-serif;
+}
+
+.register-input-group input {
+  padding: 10px 12px;
+  border: 1px solid #ffd7a8;
+  border-radius: 7px;
+  outline: none;
+  font-size: 13px;
+  width: 100%;
+  box-sizing: border-box;
+  transition: 0.3s;
+}
+
+.register-input-group input:focus {
+  border-color: #f47700;
+  box-shadow: 0 0 5px rgba(244, 119, 0, 0.20);
+}
+
+/* Error Messages */
+.error {
+  color: #e53935;
+  font-size: 11px;
+  margin-top: 4px;
+  margin-bottom: 0;
+}
+
+/* Register Button - Login Button Style */
+.register-btn {
+  width: 100%;
+  padding: 11px;
+  background-color: white;
+  color: #e06610;
+  border: 1px solid #f47700;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+  margin-top: 5px;
+}
+
+.register-btn:hover {
+  background-color: #e65c00;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* Login Link */
+.register-login-link {
+  text-align: center;
+  margin-top: 17px;
+  color: #49301f;
+  font-size: 12px;
+}
+
+.register-login-link a {
+  color: #f47700;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-login-link a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .register-card {
+    padding: 25px;
+  }
+}
+
+/* CUSTOM REGISTER ALERT */
+.custom-alert-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.custom-alert {
+  width: 350px;
+  max-width: 90%;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  border-top: 5px solid #ff4b2b;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+  animation: alertPop 0.3s ease;
+}
+
+.alert-icon {
+  width: 65px;
+  height: 65px;
+  border-radius: 50%;
+  margin: 0 auto 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 35px;
+  font-weight: bold;
+}
+
+.alert-icon.success {
+  background: #e5f8eb;
+  color: #159447;
+}
+
+.alert-icon.error {
+  background: #ffe8e8;
+  color: #e53935;
+}
+
+.custom-alert h2 {
+  color: #333;
+  margin-bottom: 10px;
+}
+
+.custom-alert p {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+.alert-ok-btn {
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  padding: 10px 35px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.alert-ok-btn:hover {
+  background: #e63e20;
+}
+
+/* Alert Animation */
+@keyframes alertPop {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
