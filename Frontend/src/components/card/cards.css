@@ -1,0 +1,260 @@
+/* Main Section */
+.cards-section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Heading */
+.cards-heading {
+  font-family: "Poppins", sans-serif;
+  font-size: 32px;
+  font-weight: 700;
+  color: #ff4b2b;
+  ;
+  margin: 0 auto 10px;
+  max-width: 1200px;
+  text-align: left;
+}
+
+/* Subtitle */
+.cards-subtitle {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  color: #666;
+  /* margin-bottom: 35px; */
+  margin: 0 auto 10px;
+  text-align: left;
+  max-width: 1200px;
+
+
+}
+
+/* Cards Grid */
+.cards-container {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 25px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Individual Card */
+.food-card {
+  background-color: #ffffff;
+  border: 2px solid #ffe0c2;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(224, 102, 16, 0.1);
+  transition: all 0.3s ease;
+}
+
+/* Orange Hover Effect */
+.food-card:hover {
+  transform: translateY(-8px);
+  border-color: #e06610;
+  box-shadow: 0 8px 25px rgba(224, 102, 16, 0.3);
+}
+
+/* Image Container */
+.card-image-container {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  overflow: hidden;
+}
+
+/* Card Image */
+.card-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+/* Image Zoom */
+.food-card:hover .card-image {
+  transform: scale(1.08);
+}
+
+/* Card Content */
+.card-content {
+  padding: 18px;
+  cursor: pointer;
+}
+
+/* Card Title */
+.card-content h3 {
+  font-family: "Poppins", sans-serif;
+  font-size: 19px;
+  color: #ff4b2b;
+
+  margin: 0 0 10px;
+}
+
+/* Card Description */
+.card-content p {
+  font-family: "Poppins", sans-serif;
+  font-size: 15px;
+  text-align: justify;
+  /* line-height: 1.6; */
+  color: #666;
+  margin-bottom: 25px;
+  /* width: 15rem;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis; */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.cards-footer {
+  max-width: 1200px;
+  margin: 20px auto 0;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.view-all-btn {
+  background: #ff4b2b;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.view-all-btn:hover {
+  background: #c44d00;
+}
+
+
+.card-rating {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* gap: 10px; */
+  /* margin-top: 10px; */
+}
+
+/* card-des{
+  color: #999;
+  font-weight: bold;
+  font-size: 20px;
+} */
+
+.rating-badge {
+  background: #28a745;
+  color: white;
+  padding: 4px 10px;
+  margin-right: 6px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.review-count {
+  color: #666;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+card-det {
+  display: flex;
+}
+
+.card-price {
+  display: flex;
+  align-items: center;
+  /* gap: 8px; */
+  /* margin-top: 12px; */
+}
+
+.current-price {
+  font-size: 18px;
+  font-weight: 700;
+  color: #ff4b2b;
+  ;
+  margin-right: 6px
+}
+
+.original-price {
+  font-size: 14px;
+  color: #999;
+  text-decoration: line-through;
+}
+
+/* Wishlist Heart Button */
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 5;
+
+  width: 36px;
+  height: 36px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: white;
+  color: #fea872;
+
+  border: 2px solid #ffe0c2;
+  border-radius: 50%;
+
+  font-size: 22px;
+  cursor: pointer;
+
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.25s ease;
+}
+
+/* Active Wishlist Heart */
+.wishlist-btn.active {
+  background: #ff4b2b;
+  color: white;
+  border-color: #ff4b2b;
+}
+
+/* Heart Hover */
+.wishlist-btn:hover {
+  transform: scale(1.15);
+}
+
+/* Tablet Responsive */
+@media (max-width: 992px) {
+  .cards-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+  .cards-section {
+    padding: 25px 12px;
+  }
+
+  .cards-heading {
+    font-size: 25px;
+  }
+
+  .cards-container {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .card-image-container {
+    height: 220px;
+  }
+
+  .card-image-container img {
+    object-fit: contain;
+  }
+}

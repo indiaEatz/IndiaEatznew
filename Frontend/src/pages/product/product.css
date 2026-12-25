@@ -1,0 +1,383 @@
+/* =================================
+   INDIAEATZ PRODUCT PAGE
+================================= */
+
+.catalog-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 0 60px;
+    background: #fff9f0;
+    font-family: "Poppins", sans-serif;
+    box-sizing: border-box;
+}
+
+.catalog-page * {
+    box-sizing: border-box;
+}
+
+.catalog-container {
+    width: 82%;
+    max-width: 1250px;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.catalog-heading {
+    margin-bottom: 22px;
+}
+
+.catalog-heading h2 {
+    color: #ff4b2b;
+    font-size: 34px;
+    font-weight: 700;
+    margin: 0 0 8px;
+}
+
+.catalog-heading p {
+    color: #666;
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Search */
+
+.catalog-search {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.catalog-search input {
+    width: 100%;
+    max-width: 480px;
+    padding: 12px 20px;
+    border: 1px solid #ffe0c2;
+    border-radius: 25px;
+    background: white;
+    color: #333;
+    outline: none;
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.catalog-search input:focus {
+    border-color: #ff4b2b;
+}
+
+/* Category Filters */
+
+.catalog-filters {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.catalog-filters button {
+    padding: 9px 22px;
+    border: 1px solid #ff4b2b;
+    border-radius: 25px;
+    background: white;
+    color: #e65a16;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.catalog-filters button:hover,
+.catalog-filters button.selected {
+    background: #ff4b2b;
+    color: white;
+}
+
+/* Product Count */
+
+.catalog-count {
+    color: #666;
+    font-size: 13px;
+    margin: 0 0 15px;
+}
+
+/* Product Grid */
+
+.catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+    align-items: stretch;
+}
+
+/* Product Card */
+
+.catalog-card {
+    min-width: 0;
+    background: #ffffff;
+    border: 2px solid #ffe0c2;
+    border-radius: 17px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(230, 90, 22, 0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.catalog-card:hover {
+    transform: translateY(-5px);
+    border-color: #ff9b52;
+    box-shadow: 0 7px 18px rgba(230, 90, 22, 0.14);
+}
+
+/* Product Image */
+
+.catalog-image {
+    width: 100%;
+    height: 215px;
+    position: relative;
+    overflow: hidden;
+    background: #fff0e3;
+    flex-shrink: 0;
+}
+
+.catalog-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.catalog-card:hover .catalog-image img {
+    transform: scale(1.04);
+}
+
+/* Wishlist Heart */
+
+.catalog-heart {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #ff4b2b;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    transition: 0.3s ease;
+}
+
+.catalog-heart:hover {
+    transform: scale(1.1);
+}
+
+.catalog-heart.selected-heart {
+    background: white;
+    color: #ff4b2b;
+}
+
+/* Product Information */
+
+.catalog-info {
+    padding: 17px 13px 14px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.catalog-info h3 {
+    color: #ff4b2b;
+    font-size: 19px;
+    font-weight: 700;
+    text-align: center;
+    margin: 0 0 12px;
+    line-height: 1.35;
+    min-height: 26px;
+}
+
+/* Product Description */
+
+.catalog-description {
+    color: #555;
+    font-size: 14px;
+    line-height: 1.45;
+    text-align: justify;
+    margin: 0 0 17px;
+    min-height: 60px;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Rating, Reviews and Price */
+
+.catalog-details-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0;
+    margin-top: auto;
+    margin-bottom: 15px;
+    white-space: nowrap;
+}
+
+.catalog-rating {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #398d4c;
+    color: white;
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.2;
+}
+
+.catalog-reviews {
+    color: #666;
+    font-size: 11px;
+    flex-shrink: 0;
+    margin-left: 3px;
+    margin-right: auto;
+}
+
+.catalog-price {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+}
+
+.catalog-current-price {
+    color: #e65a16;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.catalog-old-price {
+    color: #888;
+    font-size: 11px;
+    text-decoration: line-through;
+}
+
+/* Buttons */
+
+.catalog-actions {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 5px;
+    width: 100%;
+}
+
+.catalog-actions button {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 2px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* View Details */
+
+.catalog-view-btn {
+    background: #fff0e3;
+    color: #e65a16;
+}
+
+.catalog-view-btn:hover {
+    background: #ffe0c2;
+}
+
+/* Add to Cart */
+
+.catalog-cart-btn {
+    background: #ff4b2b;
+    color: white;
+}
+
+.catalog-cart-btn:hover {
+    background: #e63e20;
+}
+
+/* Order Now */
+
+.catalog-order-btn {
+    background: #e65a16;
+    color: white;
+}
+
+.catalog-order-btn:hover {
+    background: #c94b10;
+}
+
+/* No Products */
+
+.catalog-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 50px 20px;
+    color: #666;
+}
+
+.catalog-empty h3 {
+    color: #ff4b2b;
+}
+
+/* Responsive Design */
+
+@media (max-width: 1150px) {
+    .catalog-container {
+        width: 90%;
+    }
+
+    .catalog-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+    .catalog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+    }
+
+    .catalog-heading h2 {
+        font-size: 29px;
+    }
+}
+
+@media (max-width: 550px) {
+    .catalog-container {
+        width: 92%;
+    }
+
+    .catalog-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .catalog-image {
+        height: 230px;
+    }
+
+    .catalog-actions button {
+        font-size: 12px;
+    }
+}
