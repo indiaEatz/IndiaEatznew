@@ -1,23 +1,36 @@
-                                       
+
 from flask import Blueprint, request, jsonify
-from flask_jwt_extended import jwt_required, get_jwt_identity, get_jwt
+from flask_jwt_extended import (
+    jwt_required,
+    get_jwt,
+    get_jwt_identity
+)
 
 from . import seller_services
 
+
 seller_bp = Blueprint("seller", __name__)
 
+
+# =====================================
+# CHECK ADMIN
+# =====================================
 
 def is_admin():
     return get_jwt().get("role") == "admin"
 
 
-# 1. Apply for seller account
+# =====================================
+# SELLER REQUEST APIs
+# =====================================
+
+# APPLY FOR SELLER ACCOUNT
+
 @seller_bp.route("/request", methods=["POST"])
 @jwt_required()
 def apply_seller():
 
-    user_id = get_jwt_identity()
-    data = request.get_json() or {}
+    data = request.get_json(silent=True) or {}
 
     business_name = data.get("business_name")
     business_address = data.get("business_address")
@@ -29,43 +42,33 @@ def apply_seller():
             "message": "Business name and address are required"
         }), 400
 
-    try:
-        request_id = seller_services.create_seller_request(
-            user_id,
-            business_name,
-            business_address,
-            description
-        )
+    user_id = get_jwt_identity()
 
-        return jsonify({
-            "success": True,
-            "message": "Seller application submitted successfully",
-            "request_id": request_id
-        }), 201
+    result = seller_services.create_seller_request(
+        user_id,
+        business_name,
+        business_address,
+        description
+    )
 
-    except Exception as e:
-        return jsonify({
-            "success": False,
-            "message": str(e)
-        }), 500
+    return jsonify(result), 201
 
 
-# 2. Check seller application status
+# CHECK SELLER STATUS
+
 @seller_bp.route("/status", methods=["GET"])
 @jwt_required()
 def seller_status():
 
     user_id = get_jwt_identity()
 
-    requests = seller_services.get_seller_status(user_id)
+    result = seller_services.get_seller_status(user_id)
 
-    return jsonify({
-        "success": True,
-        "requests": requests
-    }), 200
+    return jsonify(result), 200
 
 
-# 3. Admin gets all seller applications
+# GET ALL SELLER REQUESTS - ADMIN
+
 @seller_bp.route("/requests", methods=["GET"])
 @jwt_required()
 def all_seller_requests():
@@ -76,15 +79,13 @@ def all_seller_requests():
             "message": "Admin access required"
         }), 403
 
-    requests = seller_services.get_all_seller_requests()
+    result = seller_services.get_all_seller_requests()
 
-    return jsonify({
-        "success": True,
-        "requests": requests
-    }), 200
+    return jsonify(result), 200
 
 
-# 4. Admin approves seller
+# APPROVE SELLER REQUEST - ADMIN
+
 @seller_bp.route("/approve/<int:request_id>", methods=["PUT"])
 @jwt_required()
 def approve_seller(request_id):
@@ -95,22 +96,16 @@ def approve_seller(request_id):
             "message": "Admin access required"
         }), 403
 
-    try:
-        seller_services.update_seller_status(request_id, "Approved")
+    result, status_code = seller_services.update_seller_status(
+        request_id,
+        "Approved"
+    )
 
-        return jsonify({
-            "success": True,
-            "message": "Seller approved successfully"
-        }), 200
-
-    except Exception as e:
-        return jsonify({
-            "success": False,
-            "message": str(e)
-        }), 500
+    return jsonify(result), status_code
 
 
-# 5. Admin rejects seller
+# REJECT SELLER REQUEST - ADMIN
+
 @seller_bp.route("/reject/<int:request_id>", methods=["PUT"])
 @jwt_required()
 def reject_seller(request_id):
@@ -121,16 +116,102 @@ def reject_seller(request_id):
             "message": "Admin access required"
         }), 403
 
-    try:
-        seller_services.update_seller_status(request_id, "Rejected")
+    result, status_code = seller_services.update_seller_status(
+        request_id,
+        "Rejected"
+    )
 
-        return jsonify({
-            "success": True,
-            "message": "Seller application rejected"
-        }), 200
+    return jsonify(result), status_code
 
-    except Exception as e:
+
+# =====================================
+# SELLER DASHBOARD API
+# =====================================
+
+@seller_bp.route("/dashboard", methods=["GET"])
+@jwt_required()
+def seller_dashboard():
+
+    if get_jwt().get("role") != "seller":
         return jsonify({
             "success": False,
-            "message": str(e)
-        }), 500
+            "message": "Seller access required"
+        }), 403
+
+    seller_id = get_jwt_identity()
+
+    result = seller_services.get_seller_dashboard(seller_id)
+
+    return jsonify(result), 200
+
+
+# =====================================
+# SELLER ORDERS APIs
+# =====================================
+
+# GET ALL SELLER ORDERS
+
+@seller_bp.route("/orders", methods=["GET"])
+@jwt_required()
+def seller_orders():
+
+    if get_jwt().get("role") != "seller":
+        return jsonify({
+            "success": False,
+            "message": "Seller access required"
+        }), 403
+
+    seller_id = get_jwt_identity()
+
+    result = seller_services.get_seller_orders(seller_id)
+
+    return jsonify(result), 200
+
+
+# GET SINGLE SELLER ORDER
+
+@seller_bp.route("/orders/<int:order_id>", methods=["GET"])
+@jwt_required()
+def seller_order_details(order_id):
+
+    if get_jwt().get("role") != "seller":
+        return jsonify({
+            "success": False,
+            "message": "Seller access required"
+        }), 403
+
+    seller_id = get_jwt_identity()
+
+    result, status_code = seller_services.get_seller_order_details(
+        seller_id,
+        order_id
+    )
+
+    return jsonify(result), status_code
+
+
+# UPDATE SELLER ORDER STATUS
+
+@seller_bp.route("/orders/<int:order_id>/status", methods=["PUT"])
+@jwt_required()
+def update_seller_order_status(order_id):
+
+    if get_jwt().get("role") != "seller":
+        return jsonify({
+            "success": False,
+            "message": "Seller access required"
+        }), 403
+
+    data = request.get_json(silent=True) or {}
+
+    status = data.get("status")
+
+    seller_id = get_jwt_identity()
+
+    result, status_code = seller_services.update_seller_order_status(
+        seller_id,
+        order_id,
+        status
+    )
+
+    return jsonify(result), status_code
