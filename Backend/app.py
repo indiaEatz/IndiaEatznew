@@ -17,9 +17,10 @@ from apps.auth.login import login_routes
 
 # Product API import
 from apps.products import product_bp
+from apps.categories.category_routes import category_bp
 
 # seller 
-
+from apps.cart.cart_routes import cart_bp
 from apps.seller.seller_routes import seller_bp
 #profile
 
@@ -43,8 +44,10 @@ jwt = JWTManager(app)
 app.register_blueprint(auth_bp)
 app.register_blueprint(login_bp)
 app.register_blueprint(product_bp)
+app.register_blueprint(category_bp, url_prefix="/api/categories")
 app.register_blueprint(profile_bp)
 app.register_blueprint(review_bp)
+app.register_blueprint(cart_bp)
 
 # Seller Management API
 app.register_blueprint(
