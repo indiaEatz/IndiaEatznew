@@ -26,3 +26,17 @@ def get_all_approved_products():
     ).order_by(
         Product.created_at.desc()
     ).all()
+
+    # GET USER BY ID
+def get_user(user_id):
+    return User.query.get(user_id)
+    
+    # ADD PRODUCT TO DATABASE
+def add_product_to_db(product):
+    try:
+        db.session.add(product)
+        db.session.commit()
+        return product
+    except Exception:
+        db.session.rollback()
+        raise
