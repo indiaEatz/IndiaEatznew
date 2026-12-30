@@ -2,6 +2,7 @@
 from flask import Blueprint, request, jsonify
 from flask_jwt_extended import jwt_required, get_jwt_identity
 
+
 from apps.products import product_services
 
 
@@ -10,6 +11,8 @@ product_bp = Blueprint(
     __name__,
     url_prefix="/api/products"
 )
+
+
 
 
 # ADD PRODUCT API
