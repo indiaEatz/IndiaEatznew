@@ -1,3 +1,4 @@
+
 /* =================================
    INDIAEATZ PRODUCT PAGE
 ================================= */
@@ -21,7 +22,7 @@
     margin: 0 auto;
 }
 
-/* Heading */
+/* HEADING */
 
 .catalog-heading {
     margin-bottom: 22px;
@@ -40,7 +41,7 @@
     margin: 0;
 }
 
-/* Search */
+/* SEARCH */
 
 .catalog-search {
     display: flex;
@@ -65,35 +66,35 @@
     border-color: #ff4b2b;
 }
 
-/* Category Filters */
+/* FILTER AND SORT BUTTONS */
 
-.catalog-filters {
+.catalog-filter-bar {
     display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
     gap: 12px;
-    margin-bottom: 20px;
+    margin: 20px 0;
 }
 
-.catalog-filters button {
-    padding: 9px 22px;
-    border: 1px solid #ff4b2b;
+.catalog-filter-bar button {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 18px;
+    border: 1px solid #ddd;
     border-radius: 25px;
     background: white;
-    color: #e65a16;
+    color: #333;
     font-family: inherit;
     font-size: 14px;
     cursor: pointer;
     transition: 0.3s;
 }
 
-.catalog-filters button:hover,
-.catalog-filters button.selected {
-    background: #ff4b2b;
-    color: white;
+.catalog-filter-bar button:hover {
+    border-color: #ff4b2b;
+    color: #ff4b2b;
 }
 
-/* Product Count */
+/* PRODUCT COUNT */
 
 .catalog-count {
     color: #666;
@@ -101,7 +102,7 @@
     margin: 0 0 15px;
 }
 
-/* Product Grid */
+/* PRODUCT GRID */
 
 .catalog-grid {
     display: grid;
@@ -110,7 +111,7 @@
     align-items: stretch;
 }
 
-/* Product Card */
+/* PRODUCT CARD */
 
 .catalog-card {
     min-width: 0;
@@ -130,7 +131,7 @@
     box-shadow: 0 7px 18px rgba(230, 90, 22, 0.14);
 }
 
-/* Product Image */
+/* PRODUCT IMAGE */
 
 .catalog-image {
     width: 100%;
@@ -153,7 +154,7 @@
     transform: scale(1.04);
 }
 
-/* Wishlist Heart */
+/* WISHLIST HEART */
 
 .catalog-heart {
     position: absolute;
@@ -183,7 +184,7 @@
     color: #ff4b2b;
 }
 
-/* Product Information */
+/* PRODUCT INFORMATION */
 
 .catalog-info {
     padding: 17px 13px 14px;
@@ -203,7 +204,7 @@
     min-height: 26px;
 }
 
-/* Product Description */
+/* DESCRIPTION */
 
 .catalog-description {
     color: #555;
@@ -218,14 +219,14 @@
     overflow: hidden;
 }
 
-/* Rating, Reviews and Price */
+/* RATING, REVIEWS AND PRICE */
 
 .catalog-details-row {
     width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 0;
+    gap: 5px;
     margin-top: auto;
     margin-bottom: 15px;
     white-space: nowrap;
@@ -242,7 +243,6 @@
     border-radius: 5px;
     font-size: 12px;
     font-weight: 600;
-    line-height: 1.2;
 }
 
 .catalog-reviews {
@@ -272,7 +272,7 @@
     text-decoration: line-through;
 }
 
-/* Buttons */
+/* ACTION BUTTONS */
 
 .catalog-actions {
     display: grid;
@@ -295,7 +295,7 @@
     transition: 0.3s ease;
 }
 
-/* View Details */
+/* VIEW DETAILS */
 
 .catalog-view-btn {
     background: #fff0e3;
@@ -306,7 +306,7 @@
     background: #ffe0c2;
 }
 
-/* Add to Cart */
+/* ADD TO CART */
 
 .catalog-cart-btn {
     background: #ff4b2b;
@@ -317,7 +317,7 @@
     background: #e63e20;
 }
 
-/* Order Now */
+/* ORDER NOW */
 
 .catalog-order-btn {
     background: #e65a16;
@@ -328,20 +328,256 @@
     background: #c94b10;
 }
 
-/* No Products */
+/* NO PRODUCTS FOUND */
 
 .catalog-empty {
     grid-column: 1 / -1;
     text-align: center;
     padding: 50px 20px;
     color: #666;
+    background: white;
+    border: 1px dashed #ff9b52;
+    border-radius: 15px;
 }
 
 .catalog-empty h3 {
     color: #ff4b2b;
+    font-size: 24px;
 }
 
-/* Responsive Design */
+.catalog-empty p {
+    margin-bottom: 20px;
+}
+.sort-icon{
+    align-items: center;
+}
+.catalog-empty button {
+    padding: 11px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #ff4b2b;
+    color: white;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.catalog-empty button:hover {
+    background: #e63e20;
+}
+
+/* =================================
+   SWIGGY STYLE FILTER POPUP
+================================= */
+
+/* DARK BACKGROUND */
+
+.filter-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(25, 25, 35, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    padding: 15px;
+}
+
+/* FILTER MODAL */
+
+.filter-modal {
+    width: 100%;
+    max-width: 870px;
+    height: 460px;
+    background: white;
+    border-radius: 15px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: filterOpen 0.2s ease;
+}
+
+@keyframes filterOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* FILTER HEADER */
+
+.filter-header {
+    height: 62px;
+    min-height: 62px;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #eee;
+}
+
+.filter-header h2 {
+    font-size: 21px;
+    color: #333;
+    margin: 0;
+    font-weight: 700;
+}
+
+.filter-header button {
+    border: none;
+    background: none;
+    font-size: 23px;
+    color: #555;
+    cursor: pointer;
+}
+
+/* FILTER BODY */
+
+.filter-body {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+/* LEFT SIDEBAR */
+
+.filter-sidebar {
+    width: 30%;
+    flex-shrink: 0;
+    background: white;
+    border-right: 1px solid #eee;
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-sidebar button {
+    padding: 19px 22px;
+    border: none;
+    background: white;
+    text-align: left;
+    color: #444;
+    font-size: 15px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    position: relative;
+    transition: 0.2s;
+}
+
+.filter-sidebar button:hover {
+    background: #fff9f5;
+}
+
+.filter-sidebar button.active {
+    background: #fff7f2;
+    color: #e65a16;
+}
+
+.filter-sidebar button.active::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    background: #ff4b2b;
+}
+
+/* RIGHT FILTER CONTENT */
+
+.filter-content {
+    flex: 1;
+    padding: 22px 35px;
+    overflow-y: auto;
+}
+
+.filter-content h4 {
+    color: #777;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 22px;
+    letter-spacing: 0.3px;
+}
+
+/* RADIO OPTIONS */
+
+.filter-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    color: #444;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.filter-option input {
+    width: 17px;
+    height: 17px;
+    accent-color: #e65a16;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.filter-option:hover {
+    color: #e65a16;
+}
+
+/* FILTER FOOTER */
+
+.filter-footer {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    padding: 14px 20px;
+    border-top: 1px solid #eee;
+    background: white;
+}
+
+.filter-footer button {
+    padding: 10px 25px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+/* CLEAR BUTTON */
+
+.clear-filter {
+    border: 1px solid #ff4b2b;
+    background: white;
+    color: #ff4b2b;
+}
+
+.clear-filter:hover {
+    background: #fff0e3;
+}
+
+/* APPLY BUTTON */
+
+.apply-filter {
+    border: none;
+    background: #ff4b2b;
+    color: white;
+}
+
+.apply-filter:hover {
+    background: #e63e20;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
 
 @media (max-width: 1150px) {
     .catalog-container {
@@ -379,5 +615,34 @@
 
     .catalog-actions button {
         font-size: 12px;
+    }
+
+    /* MOBILE FILTER POPUP */
+
+    .filter-modal {
+        height: 420px;
+        max-width: 100%;
+    }
+
+    .filter-sidebar {
+        width: 38%;
+    }
+
+    .filter-sidebar button {
+        padding: 17px 10px;
+        font-size: 12px;
+    }
+
+    .filter-content {
+        padding: 20px 12px;
+    }
+
+    .filter-option {
+        font-size: 12px;
+        gap: 7px;
+    }
+
+    .filter-footer button {
+        padding: 9px 20px;
     }
 }
