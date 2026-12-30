@@ -1,0 +1,11 @@
+# Frontend
+Frontend/node_modules/
+
+# Backend
+Backend/venv/
+Backend/__pycache__/
+Backend/.env
+
+# Python
+__pycache__/
+*.pyc
