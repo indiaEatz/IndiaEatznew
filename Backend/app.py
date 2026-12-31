@@ -27,6 +27,10 @@ from apps.cart.cart_routes import cart_bp
 from apps.orders.order_routes import order_bp
 from apps.orders.order_model import create_order_tables
 
+# Payments
+from apps.payments.payment_routes import payment_bp
+from apps.payments.payment_model import Payment
+
 
 # Initialize Flask application
 app = Flask(__name__)
@@ -50,6 +54,7 @@ app.register_blueprint(seller_bp, url_prefix="/api/sellers")
 app.register_blueprint(category_bp, url_prefix="/api/categories")
 app.register_blueprint(cart_bp)
 app.register_blueprint(order_bp, url_prefix="/api/orders")
+app.register_blueprint(payment_bp)
 
 
 # Home route
