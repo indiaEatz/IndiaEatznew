@@ -1,81 +1,153 @@
 
-from models import db
-from sqlalchemy import text
+from . import seller_dao as dao
 
 
-def create_seller_request(user_id, business_name, business_address, description):
+# =====================================
+# SELLER REQUEST SERVICES
+# =====================================
 
-    query = text("""
-        INSERT INTO seller_requests
-        (user_id, business_name, business_address, description, status)
-        VALUES (:user_id, :business_name, :business_address, :description, 'Pending')
-    """)
+def create_seller_request(
+    user_id,
+    business_name,
+    business_address,
+    description
+):
 
-    result = db.session.execute(query, {
-        "user_id": user_id,
-        "business_name": business_name,
-        "business_address": business_address,
-        "description": description
-    })
+    request_id = dao.create_seller_request(
+        user_id,
+        business_name,
+        business_address,
+        description
+    )
 
-    db.session.commit()
-
-    return result.lastrowid
+    return {
+        "success": True,
+        "message": "Seller request submitted successfully",
+        "request_id": request_id
+    }
 
 
 def get_seller_status(user_id):
 
-    query = text("""
-        SELECT * FROM seller_requests
-        WHERE user_id = :user_id
-        ORDER BY created_at DESC
-    """)
+    requests = dao.get_seller_status(user_id)
 
-    result = db.session.execute(query, {
-        "user_id": user_id
-    })
-
-    return [dict(row) for row in result.mappings().all()]
+    return {
+        "success": True,
+        "data": requests
+    }
 
 
 def get_all_seller_requests():
 
-    query = text("""
-        SELECT sr.*, u.name, u.email
-        FROM seller_requests sr
-        JOIN users u ON sr.user_id = u.id
-        ORDER BY sr.created_at DESC
-    """)
+    requests = dao.get_all_seller_requests()
 
-    result = db.session.execute(query)
-
-    return [dict(row) for row in result.mappings().all()]
+    return {
+        "success": True,
+        "data": requests
+    }
 
 
 def update_seller_status(request_id, status):
 
-    query = text("""
-        UPDATE seller_requests
-        SET status = :status, reviewed_at = CURRENT_TIMESTAMP
-        WHERE id = :request_id
-    """)
+    if status not in ["Approved", "Rejected"]:
+        return {
+            "success": False,
+            "message": "Invalid seller status"
+        }, 400
 
-    db.session.execute(query, {
-        "status": status,
-        "request_id": request_id
-    })
+    dao.update_seller_status(request_id, status)
 
-    if status == "Approved":
-        user_query = text("""
-            UPDATE users
-            SET role = 'seller'
-            WHERE id = (
-                SELECT user_id FROM seller_requests WHERE id = :request_id
-            )
-        """)
+    return {
+        "success": True,
+        "message": f"Seller request {status.lower()} successfully"
+    }, 200
 
-        db.session.execute(user_query, {
-            "request_id": request_id
-        })
 
-    db.session.commit()
+# =====================================
+# SELLER DASHBOARD
+# =====================================
+
+def get_seller_dashboard(seller_id):
+
+    stats = dao.get_dashboard_stats(seller_id)
+
+    recent_orders = dao.get_recent_orders(seller_id)
+
+    return {
+        "success": True,
+        "message": "Seller dashboard data fetched successfully",
+        "statistics": stats,
+        "recent_orders": recent_orders
+    }
+
+
+# =====================================
+# SELLER ORDERS
+# =====================================
+
+def get_seller_orders(seller_id):
+
+    orders = dao.get_seller_orders(seller_id)
+
+    return {
+        "success": True,
+        "message": "Seller orders fetched successfully",
+        "data": orders
+    }
+
+
+def get_seller_order_details(seller_id, order_id):
+
+    order = dao.get_seller_order_details(
+        seller_id,
+        order_id
+    )
+
+    if not order:
+        return {
+            "success": False,
+            "message": "Order not found for this seller"
+        }, 404
+
+    return {
+        "success": True,
+        "message": "Order details fetched successfully",
+        "data": order
+    }, 200
+
+
+def update_seller_order_status(seller_id, order_id, status):
+
+    allowed_statuses = [
+        "Confirmed",
+        "Preparing",
+        "Shipped",
+        "Delivered"
+    ]
+
+    if not status:
+        return {
+            "success": False,
+            "message": "Status is required"
+        }, 400
+
+    if status not in allowed_statuses:
+        return {
+            "success": False,
+            "message": "Invalid order status"
+        }, 400
+
+    if not dao.seller_has_order(seller_id, order_id):
+        return {
+            "success": False,
+            "message": "Order not found for this seller"
+        }, 404
+
+    dao.update_seller_order_status(order_id, status)
+
+    return {
+        "success": True,
+        "message": "Order status updated successfully",
+        "order_id": order_id,
+        "order_status": status
+    }, 200
