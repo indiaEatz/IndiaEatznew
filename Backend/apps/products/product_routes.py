@@ -10,7 +10,13 @@ product_bp = Blueprint(
     __name__,
     url_prefix="/api/products"
 )
+# GET ALL APPROVED PRODUCTS API by suraj
+@product_bp.route("/", methods=["GET"])
+def get_all_products():
 
+    result, status_code = product_services.get_all_products_service()
+
+    return jsonify(result), status_code
 
 # ADD PRODUCT API
 @product_bp.route("/", methods=["POST"])

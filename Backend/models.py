@@ -13,10 +13,12 @@ class User(db.Model):
     password_hash = db.Column(db.String(255), nullable=False)
     role = db.Column(db.String(20), default="customer")
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
-
+    pincode = db.Column(db.String(6), nullable=True)
+    
     def to_dict(self):
         return {"id": self.id, "name": self.name, "email": self.email,
-                "phone": self.phone, "role": self.role}
+                "phone": self.phone, "role": self.role,"pincode": self.pincode}
+
 
 
 

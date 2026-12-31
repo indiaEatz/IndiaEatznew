@@ -297,3 +297,24 @@ def search_products_service(name=None, category=None):
         return {
             "message": "Database error occurred"
         }, 500
+
+        # GET ALL APPROVED PRODUCTS SERVICE changed by suraj
+def get_all_products_service():
+
+    try:
+        products = product_dao.get_all_approved_products()
+
+        return {
+            "message": "Products fetched successfully",
+            "total_products": len(products),
+            "products": [
+                product.to_dict() for product in products
+            ]
+        }, 200
+
+    except SQLAlchemyError:
+        product_dao.rollback_db()
+
+        return {
+            "message": "Database error occurred"
+        }, 500
