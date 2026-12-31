@@ -1,0 +1,82 @@
+
+tags:
+  - Authentication
+
+summary: User Login
+description: Login an existing IndiaEatZ customer or seller.
+
+consumes:
+  - application/json
+
+produces:
+  - application/json
+
+parameters:
+  - in: body
+    name: body
+    required: true
+    description: Login credentials
+    schema:
+      type: object
+      required:
+        - email
+        - password
+      properties:
+        email:
+          type: string
+          example: customer@example.com
+        password:
+          type: string
+          example: Example@123
+
+responses:
+  200:
+    description: Login successful
+    schema:
+      type: object
+      properties:
+        success:
+          type: boolean
+          example: true
+        message:
+          type: string
+          example: Login successful
+        token:
+          type: string
+          example: JWT access token
+        access_token:
+          type: string
+          example: JWT access token
+        userName:
+          type: string
+          example: sample user
+        user:
+          type: object
+          properties:
+            id:
+              type: integer
+              example: 10
+            name:
+              type: string
+              example: sample user
+            email:
+              type: string
+              example: customer@example.com
+            phone:
+              type: string
+              example: "1234567890"
+            pincode:
+              type: string
+              example: "431715"
+            role:
+              type: string
+              example: customer
+
+  400:
+    description: Email and password are required
+
+  401:
+    description: Invalid email or password
+
+  500:
+    description: Login failed

@@ -1,7 +1,12 @@
+import os
 from flask import Blueprint, request, jsonify
 
 from apps.auth.login.login_services import login_user
 
+#login swagger
+from flasgger import swag_from
+
+from flasgger import swag_from
 
 login_bp = Blueprint(
     "login",
@@ -11,6 +16,14 @@ login_bp = Blueprint(
 
 
 @login_bp.route("/login", methods=["POST"])
+#swagger 
+@swag_from(os.path.join(
+    os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(__file__)))),
+    "docs",
+    "auth",
+    "login.yml"
+))
+
 def login():
 
     data = request.get_json(silent=True) or {}

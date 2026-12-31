@@ -7,3 +7,5 @@ Flask-JWT-Extended
 PyMySQL
 python-dotenv
 email-validator
+
+flasgger

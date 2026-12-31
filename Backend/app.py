@@ -27,12 +27,23 @@ from apps.cart.cart_routes import cart_bp
 from apps.orders.order_routes import order_bp
 from apps.orders.order_model import create_order_tables
 
+#swagger
+from flasgger import Swagger
+
 
 # Initialize Flask application
 app = Flask(__name__)
 
 # Load configuration
 app.config.from_object(Config)
+
+# Swagger Configuration
+app.config["SWAGGER"] = {
+    "title": "IndiaEatZ API Documentation",
+    "uiversion": 3
+}
+
+swagger = Swagger(app)
 
 # Initialize extensions
 CORS(app)
