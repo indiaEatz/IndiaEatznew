@@ -6,7 +6,10 @@ from flask_jwt_extended import JWTManager
 from config import Config
 from models import db
 
-# Authentication imports
+#admin
+from apps.admin import admin_bp
+
+# Authentication
 from apps.auth.auth_common import auth_bp, bcrypt
 from apps.auth.login.login_routes import login_bp
 # Import registration module
@@ -56,13 +59,7 @@ app.register_blueprint(profile_bp)
 app.register_blueprint(review_bp)
 app.register_blueprint(cart_bp)
 app.register_blueprint(order_bp, url_prefix="/api/orders")
-app.register_blueprint(payment_bp)
-
-# Seller Management API
-app.register_blueprint(
-    seller_bp,
-    url_prefix="/api/seller"
-)
+app.register_blueprint(admin_bp)
 
 @app.route("/")
 def home():
