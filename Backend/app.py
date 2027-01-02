@@ -27,7 +27,14 @@ from apps.cart.cart_routes import cart_bp
 from apps.seller.seller_routes import seller_bp
 #profile
 
-from apps.profile.profile_routes import profile_bp
+# Orders
+from apps.orders.order_routes import order_bp
+from apps.orders.order_model import create_order_tables
+
+# Payments
+from apps.payments.payment_routes import payment_bp
+from apps.payments.payment_model import Payment
+
 
 #review
 from apps.reviews.review_routes import review_bp
